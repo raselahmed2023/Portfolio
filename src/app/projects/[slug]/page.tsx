@@ -58,6 +58,7 @@ const ProjectDetailsPage = async ({
             project={{
               title: project.title,
               image: project.image,
+              gallery: project.gallery,
               tags: project.tags,
               technologies: project.technologies,
               mainFeatures: project.mainFeatures,

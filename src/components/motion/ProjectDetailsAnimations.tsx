@@ -17,9 +17,16 @@ interface ProjectTag {
   color: string;
 }
 
+interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 interface ProjectData {
   title: string;
   image: string;
+  gallery?: ProjectScreenshot[];
   tags: ProjectTag[];
   technologies: string[];
   mainFeatures: string[];
@@ -58,10 +65,10 @@ export const ProjectDetailsAnimations = ({
         </Link>
       </motion.div>
 
-      <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900/70">
+      <article className="rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900/70">
         <motion.div
           variants={prefersReducedMotion ? reducedMotionFade : fadeRight}
-          className="relative aspect-video min-h-[240px] overflow-hidden bg-slate-100 dark:bg-slate-800"
+          className="relative aspect-video min-h-[240px] overflow-hidden rounded-t-2xl bg-slate-100 dark:bg-slate-800"
         >
           <Image
             src={project.image}
@@ -159,7 +166,7 @@ export const ProjectDetailsAnimations = ({
             )}
           </motion.div>
 
-          <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+          <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-start">
             <div className="space-y-10">
               <motion.section variants={itemVariants}>
                 <h2 className="heading-font mb-4 text-2xl font-bold">
@@ -237,11 +244,44 @@ export const ProjectDetailsAnimations = ({
                   ))}
                 </div>
               </motion.section>
+
+              {project.gallery && project.gallery.length > 0 && (
+                <motion.section variants={itemVariants}>
+                  <h2 className="heading-font mb-4 text-2xl font-bold">
+                    Project Screenshots
+                  </h2>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {project.gallery.map((screenshot) => (
+                      <figure
+                        key={screenshot.src}
+                        className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950/50"
+                      >
+                        <div className="relative aspect-video bg-slate-100 dark:bg-slate-800">
+                          <Image
+                            src={screenshot.src}
+                            alt={screenshot.alt}
+                            fill
+                            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                            className="object-cover"
+                          />
+                        </div>
+
+                        {screenshot.caption && (
+                          <figcaption className="px-3.5 py-2.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+                            {screenshot.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    ))}
+                  </div>
+                </motion.section>
+              )}
             </div>
 
             <motion.aside
               variants={prefersReducedMotion ? reducedMotionFade : fadeRight}
-              className="sticky top-24"
+              className="lg:sticky lg:top-24"
             >
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950/50">
                 <h2 className="heading-font mb-5 text-xl font-bold">

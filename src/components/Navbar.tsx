@@ -142,6 +142,32 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   useEffect(() => {
+    const desktopQuery = window.matchMedia(
+      "(min-width: 1024px)"
+    );
+
+    const handleBreakpointChange = (
+      event: MediaQueryListEvent
+    ) => {
+      if (event.matches) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    desktopQuery.addEventListener(
+      "change",
+      handleBreakpointChange
+    );
+
+    return () => {
+      desktopQuery.removeEventListener(
+        "change",
+        handleBreakpointChange
+      );
+    };
+  }, []);
+
+  useEffect(() => {
     const handleEscapeKey = (
       event: KeyboardEvent
     ) => {
@@ -173,6 +199,18 @@ const Navbar = () => {
     );
 
     const updateActiveSection = () => {
+      const isAtPageBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 20;
+
+      if (isAtPageBottom) {
+        setActiveSection(
+          navigationItems[navigationItems.length - 1]
+            .sectionId
+        );
+        return;
+      }
+
       const scrollPosition =
         window.scrollY + 150;
 
@@ -248,11 +286,12 @@ const Navbar = () => {
   const useAnimate = !prefersReducedMotion;
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-slate-200 bg-white/85 text-slate-900 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/85 dark:text-slate-100">
-      <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
-        aria-label="Main navigation"
-      >
+    <>
+      <header className="fixed left-0 top-0 z-50 w-full border-b border-slate-200 bg-white/85 text-slate-900 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/85 dark:text-slate-100">
+        <nav
+          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
+          aria-label="Main navigation"
+        >
         <Link
           href={createSectionLink("home")}
           onClick={() =>
@@ -354,7 +393,8 @@ const Navbar = () => {
             )}
           </button>
         </div>
-      </nav>
+        </nav>
+      </header>
 
       <AnimatePresence>
         {isMenuOpen && (
@@ -381,7 +421,7 @@ const Navbar = () => {
             initial={useAnimate ? "hidden" : undefined}
             animate={useAnimate ? "visible" : undefined}
             exit={useAnimate ? "exit" : undefined}
-            className={`absolute left-0 right-0 top-16 z-50 border-b border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-950 lg:hidden ${
+            className={`fixed left-0 right-0 top-16 z-[45] max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-950 lg:hidden ${
               !useAnimate ? "translate-y-0 opacity-100" : ""
             }`}
           >
@@ -428,7 +468,7 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 

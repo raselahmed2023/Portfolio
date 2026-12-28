@@ -77,7 +77,7 @@ const Footer = () => {
         <div className="my-5 h-px bg-slate-200 dark:bg-slate-800" />
 
         <div className="flex flex-col items-center justify-between gap-2 text-center text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:text-left">
-          <p>
+          <p suppressHydrationWarning>
             © {currentYear} Rasel Ahmed. All rights reserved.
           </p>
 

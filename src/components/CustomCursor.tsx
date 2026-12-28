@@ -13,11 +13,14 @@ const CustomCursor = () => {
       cursorX.set(e.clientX - 10);
       cursorY.set(e.clientY - 10);
 
-      const target = e.target as HTMLElement;
+      if (!(e.target instanceof Element)) {
+        setIsPointer(false);
+        return;
+      }
+
       setIsPointer(
-        window.getComputedStyle(target).cursor === 'pointer' ||
-        target.tagName.toLowerCase() === 'a' ||
-        target.tagName.toLowerCase() === 'button'
+        window.getComputedStyle(e.target).cursor === 'pointer' ||
+        Boolean(e.target.closest('a, button'))
       );
     };
 

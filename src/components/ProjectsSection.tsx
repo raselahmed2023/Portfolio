@@ -13,6 +13,7 @@ const PROJECTS_PER_PAGE = 4;
 const ProjectsSection = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const sectionRef = useRef<HTMLElement>(null);
+  const hasChangedPageRef = useRef(false);
   const prefersReducedMotion = useReducedMotion();
 
   const totalPages = Math.ceil(
@@ -30,7 +31,7 @@ const ProjectsSection = () => {
   }, [currentPage]);
 
   useEffect(() => {
-    if (currentPage === 1) {
+    if (!hasChangedPageRef.current) {
       return;
     }
 
@@ -41,10 +42,11 @@ const ProjectsSection = () => {
   }, [currentPage]);
 
   const changePage = (page: number) => {
-    if (page < 1 || page > totalPages) {
+    if (page < 1 || page > totalPages || page === currentPage) {
       return;
     }
 
+    hasChangedPageRef.current = true;
     setCurrentPage(page);
   };
 

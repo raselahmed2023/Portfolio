@@ -44,15 +44,23 @@ const ContactSection = () => {
   ) => {
     event.preventDefault();
 
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      return;
+    }
+
     const emailSubject =
       formData.subject.trim() ||
       "Portfolio Contact Message";
 
     const emailBody = [
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
+      `Name: ${trimmedName}`,
+      `Email: ${trimmedEmail}`,
       "",
-      formData.message,
+      trimmedMessage,
     ].join("\n");
 
     const mailtoLink = `mailto:raselahmediu22@gmail.com?subject=${encodeURIComponent(

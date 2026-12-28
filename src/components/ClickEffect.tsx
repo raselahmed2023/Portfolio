@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 interface Bubble {
@@ -23,10 +23,15 @@ const colors = [
 
 const ClickEffect = () => {
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const nextBubbleIdRef = useRef(0);
+  const timeoutIdsRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
 
   useEffect(() => {
+    const timeoutIds = timeoutIdsRef.current;
+
     const handleClick = (event: MouseEvent) => {
-      const clickId = Date.now();
+      const clickId = nextBubbleIdRef.current;
+      nextBubbleIdRef.current += 10;
 
       const newBubbles: Bubble[] = Array.from({ length: 10 }, (_, index) => ({
         id: clickId + index,
@@ -43,7 +48,8 @@ const ClickEffect = () => {
         ...newBubbles,
       ]);
 
-      setTimeout(() => {
+      const timeoutId = setTimeout(() => {
+        timeoutIds.delete(timeoutId);
         const newBubbleIds = new Set(
           newBubbles.map((bubble) => bubble.id)
         );
@@ -54,12 +60,16 @@ const ClickEffect = () => {
           )
         );
       }, 800);
+
+      timeoutIds.add(timeoutId);
     };
 
     window.addEventListener('click', handleClick);
 
     return () => {
       window.removeEventListener('click', handleClick);
+      timeoutIds.forEach((timeoutId) => clearTimeout(timeoutId));
+      timeoutIds.clear();
     };
   }, []);
 
